@@ -38,3 +38,27 @@ Keep state in explicit owners; use typed operations and bounded queues, with det
 
 Suggested layout: `src/` domain and adapters; `tests/` reference fixtures; `formal/` models; `bench/` workloads; `docs/` evidence. See [Atto specification](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+### Components and ownership
+Transaction coordinator, versioned cells, read/write sets, commit validator. Expose typed requests/results and keep mutation inside explicit state owners.
+
+### Algorithm and implementation order
+Start with single-process optimistic transactions; read versions, stage writes, validate all versions under a bounded commit lock, publish atomically, retry with bounded backoff. Do not expose provisional values.
+
+### Reproducible acceptance scenario
+Two concurrent transfers over three accounts; enumerate interleavings and compare outcomes to serial reference, including conflict, abort and overflow.
+
+### Formal verification obligations
+Check serializability for bounded histories, conservation and no partial publication. Document scope, assumptions, model bounds and counterexamples; a model is not compiled-guest evidence.
+
+### Performance experiment
+Commit latency and conflict rate under 1/2/4/8 workers. Pin workload, toolchain, source and environment; record actual latency distributions, allocations and peak memory.
+
+### Delivery gates
+1. Pure deterministic Atto reference fixture and negative tests.
+2. Real guest integration; bounded resources and relevant concurrency tests.
+3. Property tests and formal checks, then applicable backend parity and measured AOT/zero-guest-GC qualification. Mark unsupported and NOT_EXECUTED explicitly; never substitute host-only evidence.
+<!-- /atto-poc-implementation-v2 -->
