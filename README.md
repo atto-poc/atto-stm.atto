@@ -62,3 +62,9 @@ Commit latency and conflict rate under 1/2/4/8 workers. Pin workload, toolchain,
 2. Real guest integration; bounded resources and relevant concurrency tests.
 3. Property tests and formal checks, then applicable backend parity and measured AOT/zero-guest-GC qualification. Mark unsupported and NOT_EXECUTED explicitly; never substitute host-only evidence.
 <!-- /atto-poc-implementation-v2 -->
+
+## Executable foundation (qualification pending)
+
+Serialized optimistic transfer coordinator with expected-version admission, two bounded account balances, all-or-nothing commit and competing stale transactions. No concurrent commit lock, durable log or general STM.
+
+Pinned Java guest and independent SMT qualification. Not native AOT evidence.
